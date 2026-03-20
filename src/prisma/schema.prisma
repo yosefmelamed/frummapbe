@@ -42,6 +42,9 @@ model User {
   passwordResets PasswordResetToken[]
   amenities      Amenity[]
   events         Event[]
+  savedItems     SavedItem[]
+  itineraries    Itinerary[]
+  searchHistory  SearchHistory[]
 
   @@index([email])
 }
@@ -138,4 +141,56 @@ model Event {
 
   @@index([date])
   @@index([active])
+}
+
+// ── User preferences ───────────────────────────────────────────
+
+model SavedItem {
+  id          String   @id @default(cuid())
+  userId      String
+  amenityId   String
+  createdAt   DateTime @default(now())
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, amenityId])
+  @@index([userId])
+}
+
+model Itinerary {
+  id          String           @id @default(cuid())
+  userId      String
+  name        String
+  stops       ItineraryStop[]
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+  user        User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model ItineraryStop {
+  id           String    @id @default(cuid())
+  itineraryId  String
+  amenityId    String
+  position     Int
+  notes        String?
+  arrivalTime  String?
+  duration     Int?      // minutes
+  itinerary    Itinerary @relation(fields: [itineraryId], references: [id], onDelete: Cascade)
+
+  @@index([itineraryId])
+  @@unique([itineraryId, position])
+}
+
+model SearchHistory {
+  id        String   @id @default(cuid())
+  userId    String
+  query     String
+  category  String?
+  resultCount Int?
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([createdAt])
 }

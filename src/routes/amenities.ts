@@ -14,7 +14,10 @@ router.get('/', async (req: Request, res: Response) => {
     const skip = (parseInt(page) - 1) * take;
     const where: any = {};
     if (active !== 'all') where.active = active === 'true';
-    if (category) where.category = category;
+    if (category) {
+      const cats = category.split(',').map((c: string) => c.trim()).filter(Boolean);
+      where.category = cats.length === 1 ? cats[0] : { in: cats };
+    }
     if (q) where.OR = [
       { name:        { contains: q, mode: 'insensitive' } },
       { address:     { contains: q, mode: 'insensitive' } },

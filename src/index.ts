@@ -11,6 +11,10 @@ import amenityRoutes   from './routes/amenities';
 import eventRoutes     from './routes/events';
 import uploadRoutes    from './routes/upload';
 import adminUserRoutes from './routes/admin/users';
+import savedRoutes     from './routes/saved';
+import itineraryRoutes from './routes/itineraries';
+import historyRoutes   from './routes/history';
+import resourceRoutes  from './routes/resources';
 import { apiLimiter }  from './middleware/rateLimit';
 
 const app  = express();
@@ -36,6 +40,10 @@ app.use('/api/amenities',    amenityRoutes);
 app.use('/api/events',       eventRoutes);
 app.use('/api/upload',       uploadRoutes);
 app.use('/api/admin/users',  adminUserRoutes);
+app.use('/api/saved',        savedRoutes);
+app.use('/api/itineraries',  itineraryRoutes);
+app.use('/api/history',      historyRoutes);
+app.use('/api/resources',    resourceRoutes);
 
 // ── Health check ──────────────────────────────────────────────
 app.get('/health', (_req, res) => res.json({ status: 'ok', timestamp: new Date().toISOString() }));
