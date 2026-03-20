@@ -1,4 +1,5 @@
-import 'dotenv/config';
+// Load .env in development (Render/Railway inject env vars directly in production)
+if (process.env.NODE_ENV !== 'production') { try { require('dotenv').config(); } catch {} }
 import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
